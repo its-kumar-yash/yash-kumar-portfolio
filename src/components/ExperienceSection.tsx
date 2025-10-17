@@ -24,6 +24,83 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
+    company: "Urban Company",
+    location: "Gurugram, India",
+    startDate: "Jul 2025",
+    endDate: "Present",
+    title: "Software Engineer",
+    achievements: [
+      {
+        text: "Implemented automated Force App Update system with metrics-based decision engine, replacing hardcoded version checks and enabling data-driven app version management for millions of users.",
+        highlights: [
+          {
+            text: "Force App Update",
+            color: "text-primary",
+          },
+          {
+            text: "metrics-based",
+            color: "text-primary",
+          },
+        ],
+      },
+      {
+        text: "Streamlined error logging framework to reduce alert noise by over 30%, enabling faster incident detection and improving system observability across microservices.",
+        highlights: [
+          {
+            text: "30%",
+            color: "text-primary",
+          },
+          {
+            text: "incident detection",
+            color: "text-primary",
+          },
+        ],
+      },
+      {
+        text: "Built decentralized micro-frontend release system with automated Jenkins pipeline, reducing build time by 40% through parallel processing and enabling independent MFE deployments across customer/provider aggregators.",
+        highlights: [
+          {
+            text: "micro-frontend",
+            color: "text-primary",
+          },
+          {
+            text: "Jenkins pipeline",
+            color: "text-primary",
+          },
+          {
+            text: "40%",
+            color: "text-primary",
+          },
+        ],
+      },
+      {
+        text: "Owned third-party integrations (Amazon, Flipkart, Share) and e-commerce order fulfillment, resolving critical production issues including race conditions and payment summary mismatches affecting thousands of orders.",
+        highlights: [
+          {
+            text: "third-party integrations",
+            color: "text-primary",
+          },
+          {
+            text: "e-commerce",
+            color: "text-primary",
+          },
+        ],
+      },
+    ],
+    technologies: [
+      "Node.js",
+      "TypeScript",
+      "Jenkins",
+      "AWS S3",
+      "MongoDB",
+      "Redis",
+      "Microservices",
+      "REST APIs",
+      "Git",
+      "Slack API",
+    ],
+  },
+    {
     company: "Zelo Innovations Pvt. Ltd.",
     location: "Delhi, India",
     startDate: "Jun 2024",
@@ -34,48 +111,47 @@ const experiences: Experience[] = [
         text: "Built a RAG pipeline with hybrid search, improving retrieval accuracy by 20%, leading to 50% fewer failed queries.",
         highlights: [
           {
-              text: "RAG pipeline",
-              color: "text-primary"
+            text: "RAG pipeline",
+            color: "text-primary",
           },
           {
             text: "50%",
-            color: "text-primary"
+            color: "text-primary",
           },
           {
             text: "20%",
-            color: "text-primary"
-          }
-        ]
+            color: "text-primary",
+          },
+        ],
       },
       {
         text: "Developed a Mock Server using Postman and Mockoon to streamline API testing for the frontend.",
         highlights: [
           {
             text: "Mock Server",
-            color: "text-primary"
+            color: "text-primary",
           },
           {
             text: "Postman",
-            color: "text-primary"
+            color: "text-primary",
           },
           {
             text: "Mockoon",
-            color: "text-primary"
-          }
-        ]
-
+            color: "text-primary",
+          },
+        ],
       },
       {
-        text: "Revamped the frontend by collaborating with the design team, incorporating dynamic animations."
+        text: "Revamped the frontend by collaborating with the design team, incorporating dynamic animations.",
       },
       {
         text: "Resolved 30+ bugs to improve user experience and application stability.",
         highlights: [
           {
             text: "30+",
-            color: "text-primary"
-          }
-        ]
+            color: "text-primary",
+          },
+        ],
       },
     ],
     technologies: [
@@ -88,20 +164,19 @@ const experiences: Experience[] = [
       "ChromeDB",
       "Qdrant",
       "LangChain",
-      "CohereAPI"
+      "CohereAPI",
     ],
-  },
+  }
 ];
 
 export default function ExperienceSection() {
-
   const cardVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0 },
   };
 
   // Function to render text with highlights
-  const renderHighlightedText = (item : any) => {
+  const renderHighlightedText = (item: any) => {
     if (!item.highlights || item.highlights.length === 0) {
       return item.text;
     }
@@ -110,13 +185,13 @@ export default function ExperienceSection() {
     let lastIndex = 0;
 
     // Sort highlights by their position in the text
-    const sortedHighlights = [...item.highlights].sort((a, b) => 
-      item.text.indexOf(a.text) - item.text.indexOf(b.text)
+    const sortedHighlights = [...item.highlights].sort(
+      (a, b) => item.text.indexOf(a.text) - item.text.indexOf(b.text)
     );
 
     sortedHighlights.forEach((highlight, i) => {
       const highlightIndex = item.text.indexOf(highlight.text, lastIndex);
-      
+
       if (highlightIndex > lastIndex) {
         // Add the text before the highlight
         result.push(
@@ -125,14 +200,14 @@ export default function ExperienceSection() {
           </React.Fragment>
         );
       }
-      
+
       // Add the highlighted text
       result.push(
         <span key={`highlight-${i}`} className={highlight.color}>
           {highlight.text}
         </span>
       );
-      
+
       lastIndex = highlightIndex + highlight.text.length;
     });
 
@@ -201,15 +276,12 @@ export default function ExperienceSection() {
                   </ul>
                 </CardContent>
                 <div className="flex flex-wrap gap-2 px-6 pt-2 pb-4">
-                    {exp.technologies.map((tech) => (
-                      <Badge
-                        key={tech}
-                        className="px-2 py-1"
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
+                  {exp.technologies.map((tech) => (
+                    <Badge key={tech} className="px-2 py-1">
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
               </Card>
             </motion.div>
           ))}
