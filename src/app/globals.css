@@ -6,8 +6,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-body);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-headline);
+  --font-headline: var(--font-headline);
+  --font-masthead: var(--font-masthead);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -43,67 +46,275 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* ----------------------------------------------------------------
+   Vintage newspaper theme — aged paper + ink, faded-red accent,
+   serif type, blackletter masthead, column rules, halftone.
+----------------------------------------------------------------- */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.98 0.0054 95.1);
-  --foreground: oklch(0.16 0.01 252);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0.01 252);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0.01 252);
-  --primary: oklch(0.45 0.2111 283.34);
-  --primary-foreground: oklch(0.98 0.03 2);
-  --secondary: oklch(0.96 0.01 252);
-  --secondary-foreground: oklch(0.28 0.01 252);
-  --muted: oklch(0.96 0.01 252);
-  --muted-foreground: oklch(0.62 0.01 252);
-  --accent: oklch(0.95 0.0099 87.47);
-  --accent-foreground: oklch(0.28 0.01 252);
-  --destructive: oklch(0.65 0.21 22);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.9 0.01 252);
-  --input: oklch(0.9 0.01 252);
-  --ring: oklch(0.58 0.22 264);
-  --chart-1: oklch(0.58 0.22 264);
-  --chart-2: oklch(0.71 0.16 162);
-  --chart-3: oklch(0.36 0.06 227);
-  --chart-4: oklch(0.84 0.16 94);
-  --chart-5: oklch(0.77 0.18 60);
-  --radius: 0.5rem;
+  --radius: 0px;
+  --background: oklch(0.925 0.026 84);
+  --foreground: oklch(0.22 0.014 60);
+  --paper-edge: oklch(0.88 0.03 82);
+  --card: oklch(0.945 0.022 84);
+  --card-foreground: oklch(0.22 0.014 60);
+  --popover: oklch(0.95 0.02 84);
+  --popover-foreground: oklch(0.22 0.014 60);
+  --primary: oklch(0.45 0.14 32);
+  --primary-foreground: oklch(0.95 0.02 84);
+  --secondary: oklch(0.89 0.025 84);
+  --secondary-foreground: oklch(0.22 0.014 60);
+  --muted: oklch(0.89 0.025 84);
+  --muted-foreground: oklch(0.44 0.02 58);
+  --accent: oklch(0.89 0.025 84);
+  --accent-foreground: oklch(0.22 0.014 60);
+  --destructive: oklch(0.5 0.16 30);
+  --destructive-foreground: oklch(0.96 0.02 84);
+  --border: oklch(0.42 0.02 58);
+  --input: oklch(0.42 0.02 58);
+  --ring: oklch(0.45 0.14 32);
+  --rule: oklch(0.22 0.014 60);
+  --age: oklch(0.46 0.07 62);
+  --chart-1: oklch(0.45 0.14 32);
+  --chart-2: oklch(0.45 0.03 60);
+  --chart-3: oklch(0.55 0.04 60);
+  --chart-4: oklch(0.6 0.05 50);
+  --chart-5: oklch(0.4 0.03 60);
 }
 
 .dark {
-  --background: oklch(0.14 0.0044 285.82);
-  --foreground: oklch(0.98 0 0);
-  --card: oklch(0.16 0.01 252);
-  --card-foreground: oklch(0.98 0 0);
-  --popover: oklch(0.16 0.01 252);
-  --popover-foreground: oklch(0.98 0 0);
-  --primary: oklch(0.62 0.1544 290.33);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.27 0.01 252);
-  --secondary-foreground: oklch(0.98 0 0);
-  --muted: oklch(0.27 0.0055 286.03);
-  --muted-foreground: oklch(0.65 0.01 252);
-  --accent: oklch(0.27 0.01 252);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.42 0.17 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.27 0.01 252);
-  --input: oklch(0.27 0.01 252);
-  --ring: oklch(0.69 0.22 264);
-  --chart-1: oklch(0.69 0.22 264);
-  --chart-2: oklch(0.71 0.16 162);
-  --chart-3: oklch(0.76 0.18 60);
-  --chart-4: oklch(0.65 0.22 307);
-  --chart-5: oklch(0.63 0.23 13);
+  --background: oklch(0.21 0.012 58);
+  --foreground: oklch(0.9 0.022 84);
+  --paper-edge: oklch(0.25 0.014 58);
+  --card: oklch(0.24 0.013 58);
+  --card-foreground: oklch(0.9 0.022 84);
+  --popover: oklch(0.24 0.013 58);
+  --popover-foreground: oklch(0.9 0.022 84);
+  --primary: oklch(0.62 0.15 32);
+  --primary-foreground: oklch(0.16 0.01 58);
+  --secondary: oklch(0.28 0.014 58);
+  --secondary-foreground: oklch(0.9 0.022 84);
+  --muted: oklch(0.28 0.014 58);
+  --muted-foreground: oklch(0.65 0.02 78);
+  --accent: oklch(0.28 0.014 58);
+  --accent-foreground: oklch(0.9 0.022 84);
+  --destructive: oklch(0.6 0.16 30);
+  --destructive-foreground: oklch(0.96 0.02 84);
+  --border: oklch(0.5 0.02 76);
+  --input: oklch(0.5 0.02 76);
+  --ring: oklch(0.62 0.15 32);
+  --rule: oklch(0.9 0.022 84);
+  --age: oklch(0.72 0.05 72);
+  --chart-1: oklch(0.62 0.15 32);
+  --chart-2: oklch(0.7 0.03 80);
+  --chart-3: oklch(0.6 0.04 80);
+  --chart-4: oklch(0.65 0.05 60);
+  --chart-5: oklch(0.55 0.03 80);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    font-feature-settings: "kern", "liga", "onum";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-headline);
   }
 }
+
+@layer utilities {
+  .font-masthead {
+    font-family: var(--font-masthead);
+  }
+  .headline {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.01em;
+  }
+  .kicker {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .byline {
+    font-family: var(--font-body);
+    font-style: italic;
+    color: var(--muted-foreground);
+  }
+  .dateline {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  /* drop cap on first letter of a paragraph */
+  .dropcap::first-letter {
+    float: left;
+    font-family: var(--font-headline);
+    font-weight: 900;
+    font-size: 4.2em;
+    line-height: 0.74;
+    padding: 0.05em 0.1em 0 0;
+    color: var(--primary);
+  }
+  /* multi-column body with rules */
+  .cols {
+    column-gap: 2rem;
+    column-rule: 1px solid var(--border);
+  }
+  .cols-2 {
+    column-count: 2;
+  }
+  .cols-3 {
+    column-count: 3;
+  }
+  @media (max-width: 640px) {
+    .cols-2, .cols-3 { column-count: 1; }
+  }
+  /* heavy + double rules */
+  .rule-thick {
+    border-top: 3px solid var(--rule);
+  }
+  .rule-double {
+    border-top: 1px solid var(--rule);
+    box-shadow: 0 4px 0 -2px var(--rule);
+  }
+  /* halftone / aged photo treatment */
+  .halftone {
+    filter: grayscale(1) sepia(0.35) contrast(1.08) brightness(0.98);
+    position: relative;
+  }
+  .halftone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.25;
+    background-image: radial-gradient(var(--rule) 28%, transparent 29%);
+    background-size: 4px 4px;
+  }
+  .dark .halftone {
+    filter: grayscale(1) sepia(0.25) contrast(1.05) brightness(1.05) invert(0.04);
+  }
+  .pull-quote {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    border-top: 3px solid var(--rule);
+    border-bottom: 3px solid var(--rule);
+  }
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  /* aged paper grain + faint vignette */
+  .paper::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .ticker-track {
+    display: inline-flex;
+    white-space: nowrap;
+    animation: ticker 38s linear infinite;
+  }
+
+  /* aged newsprint: warm mottling + foxing blotches + a worn vignette,
+     layered over the paper base colour. Fixed so it doesn't scroll-tile. */
+  .newsprint {
+    background-color: var(--background);
+    background-image:
+      radial-gradient(
+        ellipse 60% 50% at 50% -5%,
+        color-mix(in oklch, var(--age) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 70% 55% at 50% 105%,
+        color-mix(in oklch, var(--age) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        circle at 12% 22%,
+        color-mix(in oklch, var(--age) 13%, transparent),
+        transparent 16%
+      ),
+      radial-gradient(
+        circle at 86% 16%,
+        color-mix(in oklch, var(--age) 11%, transparent),
+        transparent 14%
+      ),
+      radial-gradient(
+        circle at 74% 72%,
+        color-mix(in oklch, var(--age) 12%, transparent),
+        transparent 18%
+      ),
+      radial-gradient(
+        circle at 24% 84%,
+        color-mix(in oklch, var(--age) 10%, transparent),
+        transparent 15%
+      ),
+      radial-gradient(
+        circle at 50% 50%,
+        transparent 55%,
+        color-mix(in oklch, var(--age) 14%, transparent) 100%
+      );
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ticker-track { animation: none; }
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--paper-edge); }
+::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--foreground) 30%, transparent); }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }

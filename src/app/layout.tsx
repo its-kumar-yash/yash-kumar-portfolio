@@ -1,23 +1,46 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Geist_Mono,
+  Playfair_Display,
+  PT_Serif,
+  UnifrakturCook,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Toaster } from "react-hot-toast";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+import SmoothScroll from "@/components/SmoothScroll";
+import Preloader from "@/components/Preloader";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
+const headline = Playfair_Display({
+  variable: "--font-headline",
+  subsets: ["latin"],
+  weight: ["700", "900"],
+  style: ["normal", "italic"],
+});
+
+const body = PT_Serif({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+});
+
+const masthead = UnifrakturCook({
+  variable: "--font-masthead",
+  subsets: ["latin"],
+  weight: ["700"],
+});
+
 export const metadata: Metadata = {
-  title: "Yash Kumar | Portfolio",
-  description: "A portfolio showcasing my projects and skills.",
+  title: "The Daily Commit — Yash Kumar",
+  description:
+    "The Daily Commit — a vintage front page on the work of Yash Kumar, Software Engineer.",
 };
 
 export default function RootLayout({
@@ -28,15 +51,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistMono.variable} ${headline.variable} ${body.variable} ${masthead.variable} antialiased paper newsprint`}
         suppressHydrationWarning
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
+          <Preloader />
+
           <Toaster
             position="bottom-right"
             toastOptions={{
@@ -49,10 +74,10 @@ export default function RootLayout({
             }}
           />
 
-          <div className="fixed top-4 right-4 z-50">
+          <div className="fixed right-4 top-4 z-50">
             <ThemeToggle />
           </div>
-          {children}
+          <SmoothScroll>{children}</SmoothScroll>
         </ThemeProvider>
       </body>
     </html>
